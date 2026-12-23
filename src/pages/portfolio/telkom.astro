@@ -1,0 +1,141 @@
+---
+import Layout from '../../layouts/Layout.astro';
+// Works at the domain root and under /website-arvin/ on GitHub Pages.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Layout title="TLKM valuation | Arvin Togu" description="Interactive DCF sensitivity (sample figures).">
+<div style="background: #FAF8F5; color: #1F1F1C; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.65; min-height: 100%">
+<header style="border-bottom: 1px solid #E2DED5">
+<div style="max-width: 960px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<a class="nav" href={base} style="font-family: Newsreader, Georgia, serif; font-size: 32px; font-weight: 600; letter-spacing: -0.01em">Arvin Togu</a>
+<nav aria-label="Main" style="display: flex; gap: 24px; font-size: 15px">
+<a class="nav" href={base}>Home</a>
+<a class="nav" href={base + 'portfolio/'}>Portfolio</a>
+</nav>
+</div>
+</header>
+<main class="rise" style="max-width: 960px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-direction: column">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 64px">
+<a class="nav" href={base + 'portfolio/'}>← All projects</a>
+<h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.12">DCF and relative <em style="color: #2F5D50">valuation</em> of PT Telkom Indonesia (TLKM)</h1>
+<div style="color: #5C5B54">Graduation research paper, Universitas Terbuka · June 2025</div>
+<p style="margin: 0; max-width: 640px">[The question you set out to answer and your conclusion, in two sentences.]</p>
+</div>
+
+<section style="padding: 56px 0; border-top: 1px solid #E2DED5; display: flex; flex-direction: column; gap: 32px">
+<div>
+<h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 28px">Test the assumptions</h2>
+<p style="margin: 8px 0 0; color: #8A4B12; font-size: 15px; font-weight: 500">Sample figures only, not TLKM data or results. Year-one free cash flow is set to 100.</p>
+</div>
+<div role="group" aria-label="Scenario" style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="pick" data-case="12,2,3" aria-pressed="false">Bear</button>
+<button type="button" class="pick" data-case="11,3,6" aria-pressed="true">Base</button>
+<button type="button" class="pick" data-case="10,4,9" aria-pressed="false">Bull</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<label style="display: flex; flex-direction: column"><span style="display: flex; justify-content: space-between"><span>WACC</span><strong><span data-out="wText"></span></strong></span><input type="range" min="9" max="14" step="0.25" value="11" data-in="w"></label>
+<label style="display: flex; flex-direction: column"><span style="display: flex; justify-content: space-between"><span>Terminal growth</span><strong><span data-out="gText"></span></strong></span><input type="range" min="1" max="5" step="0.25" value="3" data-in="g"></label>
+<label style="display: flex; flex-direction: column"><span style="display: flex; justify-content: space-between"><span>Cash flow growth, years 2 to 5</span><strong><span data-out="fText"></span></strong></span><input type="range" min="0" max="12" step="0.5" value="6" data-in="f"></label>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px" aria-live="polite">
+<div style="color: #5C5B54; font-size: 15px">Implied enterprise value (sample units)</div>
+<div style="font-family: Newsreader, Georgia, serif; font-size: 72px; line-height: 1; font-variant-numeric: tabular-nums"><span data-out="ev"></span></div>
+<div style="color: #2F5D50; font-weight: 600"><span data-out="change"></span> vs base case</div>
+<div style="height: 8px; background: #CFDDD4; margin-top: 16px"><div class="fill" data-bar style="height: 100%; background: #2F5D50"></div></div>
+<div style="color: #5C5B54; font-size: 15px">Terminal value is <span data-out="tvWidth"></span> of the total</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 56px 0; border-top: 1px solid #E2DED5; display: flex; flex-direction: column; gap: 24px">
+<div>
+<h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 28px">Sensitivity</h2>
+<p style="margin: 8px 0 0; color: #5C5B54; font-size: 15px">Enterprise value by WACC (down) and terminal growth (across). The bold figure matches your levers.</p>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 420px; font-size: 15px">
+<thead><tr><th scope="col" style="width: 20%">WACC / g</th><th scope="col" style="width: 16%"><span data-out="g0"></span></th><th scope="col" style="width: 16%"><span data-out="g1"></span></th><th scope="col" style="width: 16%"><span data-out="g2"></span></th><th scope="col" style="width: 16%"><span data-out="g3"></span></th><th scope="col" style="width: 16%"><span data-out="g4"></span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><span data-out="w0"></span></th><td><span data-out="c00"></span></td><td><span data-out="c01"></span></td><td><span data-out="c02"></span></td><td><span data-out="c03"></span></td><td><span data-out="c04"></span></td></tr>
+<tr><th scope="row"><span data-out="w1"></span></th><td><span data-out="c10"></span></td><td><span data-out="c11"></span></td><td><span data-out="c12"></span></td><td><span data-out="c13"></span></td><td><span data-out="c14"></span></td></tr>
+<tr><th scope="row"><span data-out="w2"></span></th><td><span data-out="c20"></span></td><td><span data-out="c21"></span></td><td style="background: #E8EFEA; font-weight: 700"><span data-out="c22"></span></td><td><span data-out="c23"></span></td><td><span data-out="c24"></span></td></tr>
+<tr><th scope="row"><span data-out="w3"></span></th><td><span data-out="c30"></span></td><td><span data-out="c31"></span></td><td><span data-out="c32"></span></td><td><span data-out="c33"></span></td><td><span data-out="c34"></span></td></tr>
+<tr><th scope="row"><span data-out="w4"></span></th><td><span data-out="c40"></span></td><td><span data-out="c41"></span></td><td><span data-out="c42"></span></td><td><span data-out="c43"></span></td><td><span data-out="c44"></span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section style="padding: 56px 0; border-top: 1px solid #E2DED5; display: flex; flex-direction: column; gap: 32px">
+<div><h2 style="margin: 0 0 8px; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 28px">Method</h2><p style="margin: 0; color: #5C5B54">[How you forecast cash flows and set WACC and terminal growth.]</p></div>
+<div><h2 style="margin: 0 0 8px; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 28px">Relative valuation</h2><p style="margin: 0; color: #5C5B54">[Peer companies, multiples used, and what they implied.]</p></div>
+<div><h2 style="margin: 0 0 8px; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 28px">Conclusion and limits</h2><p style="margin: 0; color: #5C5B54">[Your result at the valuation date, the main risks, and what you would change today.]</p></div>
+</section>
+<footer style="padding-top: 24px; border-top: 1px solid #E2DED5; font-size: 14px; color: #5C5B54">Academic work, not investment advice. © 2026 Arvin Togu</footer>
+</main>
+</div>
+</Layout>
+
+<style is:global>
+body{margin:0}
+a{color:#2F5D50;text-underline-offset:4px}a:hover{color:#1F1F1C}
+.nav{color:#1F1F1C;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.nav:hover{color:#2F5D50;text-decoration:underline}
+.pick{min-height:44px;padding:0 20px;border:0;border-bottom:2px solid transparent;background:transparent;font:inherit;color:#5C5B54;cursor:pointer}
+.pick[aria-pressed="true"]{border-bottom-color:#2F5D50;color:#1F1F1C;font-weight:600}
+input[type="range"]{width:100%;height:44px;margin:0;accent-color:#2F5D50;cursor:pointer}
+.fill{transition:width .25s ease}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:12px 8px;text-align:right;border-bottom:1px solid #E2DED5}
+.rise{animation:rise .8s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.rise{animation:none}.fill{transition:none}}
+</style>
+<script>
+  // Sample figures only. Year-one free cash flow is 100.
+  const value = (w: number, g: number, f: number) => {
+    let pv = 0;
+    let cash = 100;
+    for (let year = 1; year <= 5; year++) {
+      if (year > 1) cash *= 1 + f / 100;
+      pv += cash / (1 + w / 100) ** year;
+    }
+    const tv = (cash * (1 + g / 100)) / ((w - g) / 100) / (1 + w / 100) ** 5;
+    return { total: pv + tv, share: tv / (pv + tv) };
+  };
+  const inputs = ['w', 'g', 'f'].map((k) => document.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!);
+  const cases = [...document.querySelectorAll<HTMLButtonElement>('[data-case]')];
+  const pct = (n: number) => n.toFixed(2) + '%';
+  const num = (n: number) => Math.round(n).toLocaleString('en-US');
+  const put = (name: string, text: string) =>
+    document.querySelectorAll(`[data-out="${name}"]`).forEach((el) => (el.textContent = text));
+
+  const render = () => {
+    const [w, g, f] = inputs.map((i) => Number(i.value));
+    const now = value(w, g, f);
+    const change = Math.round((now.total / value(11, 3, 6).total - 1) * 100);
+    const share = Math.round(now.share * 100) + '%';
+    put('wText', pct(w));
+    put('gText', pct(g));
+    put('fText', f.toFixed(1) + '%');
+    put('ev', num(now.total));
+    put('change', (change > 0 ? '+' : '') + change + '%');
+    put('tvWidth', share);
+    document.querySelector<HTMLElement>('[data-bar]')!.style.width = share;
+    [-1, -0.5, 0, 0.5, 1].forEach((dw, i, steps) => {
+      put(`w${i}`, pct(w + dw));
+      put(`g${i}`, pct(g + dw));
+      steps.forEach((dg, j) => put(`c${i}${j}`, num(value(w + dw, g + dg, f).total)));
+    });
+    cases.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.case === [w, g, f].join(','))));
+  };
+  inputs.forEach((i) => i.addEventListener('input', render));
+  cases.forEach((c) =>
+    c.addEventListener('click', () => {
+      c.dataset.case!.split(',').forEach((v, i) => (inputs[i].value = v));
+      render();
+    })
+  );
+  render();
+</script>
