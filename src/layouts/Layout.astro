@@ -14,12 +14,47 @@ const { title, description } = Astro.props;
 </head>
 <body>
   <slot />
+  <style is:global>
+    /* Content appears as you scroll down to it */
+    .reveal-wait{opacity:0}
+    .reveal-in{animation:appear .8s cubic-bezier(.2,.6,.2,1) var(--delay,0s) both}
+    @keyframes appear{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+    /* Thin line used in place of arrows; it grows on hover */
+    .more::after,.back::before{content:"";width:20px;height:1px;background:currentColor;transition:width .3s}
+    .more::after{margin-left:12px}.back::before{margin-right:12px}
+    .more:hover::after,.back:hover::before{width:34px}
+    @media print{.reveal-wait{opacity:1}}
+    @media (prefers-reduced-motion: reduce){.more::after,.back::before{transition:none}}
+  </style>
   <script>
     // Smooth scrolling. Raise lerp for a tighter feel, lower it for a softer one.
     import Lenis from 'lenis';
     import 'lenis/dist/lenis.css';
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       new Lenis({ autoRaf: true, lerp: 0.075, anchors: true });
+
+      const items = document.querySelectorAll('section:not(#top) > h2, section:not(#top) > div > *, section:not(#top) > form > *, main .row');
+      const show = new IntersectionObserver((entries) => {
+        entries.filter((e) => e.isIntersecting && e.target.classList.contains('reveal-wait')).forEach((e, i) => {
+          e.target.style.setProperty('--delay', `${Math.min(i, 4) * 90}ms`);
+          e.target.classList.replace('reveal-wait', 'reveal-in');
+        });
+      }, { rootMargin: '0px 0px -40px 0px' });
+      // Once something is back below the screen, reset it so it appears again next time.
+      const reset = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting && e.boundingClientRect.top >= window.innerHeight - 1) {
+            e.target.classList.remove('reveal-in');
+            e.target.classList.add('reveal-wait');
+          }
+        });
+      });
+      items.forEach((el) => {
+        if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('reveal-wait');
+        el.addEventListener('animationend', (e) => { if (e.target === el) el.classList.remove('reveal-in'); });
+        show.observe(el);
+        reset.observe(el);
+      });
     }
   </script>
 </body>
